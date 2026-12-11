@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPARKORA | Celebration Gallery</title>
+<style>
+:root{--gold:#e7bd68;--gold2:#f7dfaa;--ink:#090909;--panel:#15130f;--muted:#b9b1a2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid #332a19;position:sticky;top:0;background:#090909ed;backdrop-filter:blur(10px);z-index:5}
+.logo{font-size:24px;letter-spacing:4px;font-weight:800;color:var(--gold)}
+nav a{color:#ddd;text-decoration:none;margin-left:24px;font-size:13px}
+nav a:hover{color:var(--gold)}
+.hero{min-height:510px;padding:100px 8%;display:flex;align-items:center;background:radial-gradient(ellipse at 75% 45%,#4a3518 0,transparent 38%),linear-gradient(110deg,#090909 45%,#1b150c)}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,78px);line-height:1.02;margin:18px 0;max-width:680px}
+h1 span{color:var(--gold)}
+.hero p{color:#c7c0b4;max-width:510px;line-height:1.8}
+.btn{display:inline-block;margin-top:20px;padding:14px 25px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;letter-spacing:1px;font-size:12px}
+section{padding:75px 7%}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head h2{font-size:32px;margin:8px 0;color:var(--gold2)}
+.section-head p{color:var(--muted);font-size:14px}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0 35px}
+.filter{background:transparent;border:1px solid #514329;color:#ddd;padding:10px 17px;border-radius:30px;cursor:pointer}
+.filter.active,.filter:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:linear-gradient(150deg,#1b1914,#0f0f0f);border:1px solid #332a19;border-radius:13px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.art{height:175px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at center,#72501e 0,#251b0d 35%,#111 72%)}
+.art:before,.art:after{content:"✦";position:absolute;color:#f2d18a;font-size:30px;text-shadow:0 0 22px #f6c65d}
+.art:before{top:24px;left:22%;font-size:18px}.art:after{bottom:25px;right:20%;font-size:24px}
+.art span{font-size:54px;color:#f4d38c;text-shadow:0 0 25px #e7bd68}
+.card:nth-child(2) .art{background:radial-gradient(circle,#542c42,#1b111b 65%,#111)}
+.card:nth-child(3) .art{background:radial-gradient(circle,#254b4a,#101c1b 65%,#111)}
+.card:nth-child(4) .art{background:radial-gradient(circle,#4c3e68,#171222 65%,#111)}
+.card:nth-child(5) .art{background:radial-gradient(circle,#67412a,#21150e 65%,#111)}
+.card:nth-child(6) .art{background:radial-gradient(circle,#4c4c25,#19190e 65%,#111)}
+.info{padding:19px}.info h3{margin:0 0 8px;color:var(--gold2);font-size:18px}.info p{color:#b9b1a2;font-size:13px;line-height:1.6;min-height:40px}
+.select{width:100%;padding:11px;background:transparent;border:1px solid #8b6a32;color:var(--gold);cursor:pointer;border-radius:5px}
+.select:hover{background:var(--gold);color:#111}
+.note{max-width:850px;margin:0 auto;background:#17140e;border:1px solid #49391c;border-radius:12px;padding:25px;text-align:center;color:#c9c0b0;line-height:1.8}
+.note strong{color:var(--gold)}
+footer{text-align:center;padding:28px;color:#8f8779;border-top:1px solid #302719;font-size:12px;letter-spacing:1px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;place-items:center;padding:20px}
+.modal.show{display:grid}.modal-box{max-width:430px;width:100%;background:#17140e;border:1px solid var(--gold);border-radius:12px;padding:28px}
+.modal-box h3{color:var(--gold);font-size:24px;margin-top:0}.modal-box p{color:#c9c0b0;line-height:1.7;font-size:14px}
+.close{float:right;background:none;border:0;color:white;font-size:24px;cursor:pointer}
+@media(max-width:600px){header{padding:17px 5%}nav a{margin-left:10px;font-size:11px}.hero{padding:75px 7%;min-height:450px}section{padding:58px 5%}}
+</style>
+</head>
+<body>
+<header><div class="logo">SPARKORA</div><nav><a href="#home">HOME</a><a href="#gallery">GALLERY</a><a href="#safety">SAFETY</a></nav></header>
+<main>
+<section class="hero" id="home">
+ <div><div class="eyebrow">A celebration design gallery</div>
+ <h1>Light Up Your <span>Celebration.</span></h1>
+ <p>Explore a collection of festive visual themes made for bright, memorable celebrations. Choose a design to see its gallery details.</p>
+ <a class="btn" href="#gallery">EXPLORE GALLERY</a></div>
+</section>
+<section id="gallery">
+ <div class="section-head"><div class="eyebrow">SPARKORA COLLECTION</div><h2>Explore the Gallery</h2><p>Select a card to view its design description.</p></div>
+ <div class="filters">
+  <button class="filter active" data-filter="all">All Designs</button>
+  <button class="filter" data-filter="gold">Golden</button>
+  <button class="filter" data-filter="color">Color Themes</button>
+  <button class="filter" data-filter="classic">Classic</button>
+ </div>
+ <div class="grid">
+  <article class="card" data-kind="gold"><div class="art"><span>✧</span></div><div class="info"><h3>Golden Glow</h3><p>A warm gold-inspired festive visual theme.</p><button class="select" data-name="Golden Glow" data-desc="A premium gold-and-amber visual concept for a celebration gallery. This is a design preview only.">VIEW DESIGN</button></div></article>
+  <article class="card" data-kind="color"><div class="art"><span>✦</span></div><div class="info"><h3>Rose Radiance</h3><p>A rich rose and magenta celebration palette.</p><button class="select" data-name="Rose Radiance" data-desc="A rose-toned colour concept with a soft, elegant festive mood. This is a design preview only.">VIEW DESIGN</button></div></article>
+  <article class="card" data-kind="color"><div class="art"><span>✧</span></div><div class="info"><h3>Emerald Dream</h3><p>A deep emerald-inspired visual collection.</p><button class="select" data-name="Emerald Dream" data-desc="An emerald-green visual theme created for a colourful celebration display. This is a design preview only.">VIEW DESIGN</button></div></article>
+  <article class="card" data-kind="classic"><div class="art"><span>✦</span></div><div class="info"><h3>Midnight Stars</h3><p>A midnight-purple theme with starry accents.</p><button class="select" data-name="Midnight Stars" data-desc="A night-sky inspired visual theme with purple tones and star-like decoration. This is a design preview only.">VIEW DESIGN</button></div></article>
+  <article class="card" data-kind="gold"><div class="art"><span>✧</span></div><div class="info"><h3>Amber Elegance</h3><p>A soft amber and bronze-inspired design.</p><button class="select" data-name="Amber Elegance" data-desc="A bronze and amber palette for a warm, elegant gallery look. This is a design preview only.">VIEW DESIGN</button></div></article>
+  <article class="card" data-kind="classic"><div class="art"><span>✦</span></div><div class="info"><h3>Silver Spark</h3><p>A clean silver-and-charcoal visual style.</p><button class="select" data-name="Silver Spark" data-desc="A cool silver visual concept with charcoal backgrounds and bright accents. This is a design preview only.">VIEW DESIGN</button></div></article>
+ </div>
+</section>
+<section id="safety"><div class="section-head"><div class="eyebrow">CELEBRATE RESPONSIBLY</div><h2>Safety Comes First</h2></div>
+ <div class="note"><strong>Important safety note</strong><br>This website is a visual showcase only. It does not sell, recommend, or provide instructions for using fireworks. Fireworks can cause serious injuries and fires. Follow local laws and official safety guidance, and leave any handling to responsible adults and authorised professionals.</div>
+</section>
+</main>
+<footer>© 2026 SPARKORA · LIGHT UP YOUR CELEBRATION</footer>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" id="close" aria-label="Close">×</button><div class="eyebrow">DESIGN DETAILS</div><h3 id="modalTitle"></h3><p id="modalDesc"></p><p><strong style="color:#e7bd68">Gallery preview only · No ordering or checkout</strong></p></div></div>
+<script>
+const filters=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.card');
+filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));btn.classList.add('active');cards.forEach(card=>card.style.display=(btn.dataset.filter==='all'||card.dataset.kind===btn.dataset.filter)?'':'none')}));
+const modal=document.getElementById('modal');
+document.querySelectorAll('.select').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('modalTitle').textContent=btn.dataset.name;document.getElementById('modalDesc').textContent=btn.dataset.desc;modal.classList.add('show')}));
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+</script>
+</body></html>
